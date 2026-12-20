@@ -562,9 +562,9 @@ if totaal_zoekopdrachten > 0 and totaal_mislukt > 0 and (blokkade_status is not 
     nieuw_meta["fouten_op_rij"] = fouten_op_rij
     laatste_alert = int(nieuw_meta.get("laatste_fout_alert", 0))
 
-    if (blokkade_status is not None or fouten_op_rij >= 3) and (nu - laatste_alert >= FOUT_ALERT_COOLDOWN_SEC):
+    if fouten_op_rij >= 3 and (nu - laatste_alert >= FOUT_ALERT_COOLDOWN_SEC):
         if blokkade_status is not None:
-            reden = f"Marktplaats blokkeert de requests mogelijk (HTTP {blokkade_status})."
+            reden = f"Marktplaats blokkeert de requests al {fouten_op_rij} keer op rij (HTTP {blokkade_status})."
         else:
             reden = f"Ophalen mislukt al {fouten_op_rij} keer op rij ({laatste_fout})."
         stuur_telegram(
